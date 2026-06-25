@@ -1,0 +1,16 @@
+br/uerj/multiagentes/git/GitRepositoryStorageServiceTest$RecordingCommandRunner.class
+br/uerj/multiagentes/services/codeql/CodeQlAnalysisServiceTest$RecordingRunner.class
+br/uerj/multiagentes/strategy/GitStrategyIntegrationTest.class
+br/uerj/multiagentes/analysis/TestExecutionServiceTest$RecordingRunner.class
+br/uerj/multiagentes/services/codeql/CodeQlSarifParserTest.class
+br/uerj/multiagentes/git/GitRepositoryPathResolverTest.class
+br/uerj/multiagentes/senior/RiskAssessmentEngineTest.class
+br/uerj/multiagentes/services/codeql/CodeQlLanguageDetectorTest.class
+br/uerj/multiagentes/llm/PersistedReportSynthesizerTest.class
+br/uerj/multiagentes/analysis/TestExecutionServiceTest.class
+br/uerj/multiagentes/analysis/HttpSonarAnalysisClientTest.class
+br/uerj/multiagentes/analysis/TestCommandDetectorTest.class
+br/uerj/multiagentes/senior/CodeAssessmentEngineTest.class
+br/uerj/multiagentes/strategy/VersionSelectionServiceTest.class
+br/uerj/multiagentes/services/codeql/CodeQlAnalysisServiceTest.class
+br/uerj/multiagentes/git/GitRepositoryStorageServiceTest.class

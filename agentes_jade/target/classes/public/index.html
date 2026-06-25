@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQUAD-Agent</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-mark">S</div>
+    <button class="nav-button active"><span>▦</span><b>Pipeline</b></button>
+    <div class="user-chip">QA</div>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>SQUAD-Agent</h1>
+        <p>Pipeline hierárquico para qualidade e evolução de software</p>
+      </div>
+      <div class="live-pill"><span></span> Monitoramento ativo</div>
+    </header>
+
+    <section id="errorBanner" class="error-banner hidden" role="alert"></section>
+
+    <section class="control-panel">
+      <form id="startForm" class="start-form">
+        <div class="pipeline-form-grid">
+          <label class="repo-field">
+            Repositório
+            <input id="repository" type="url" required placeholder="https://github.com/owner/project.git">
+          </label>
+          <label>
+            Estratégia
+            <select id="versioningStrategy">
+              <option value="major">Major</option>
+              <option value="minor">Minor</option>
+            </select>
+          </label>
+          <label>
+            Quantidade
+            <input id="versionCount" type="number" min="1" value="3">
+          </label>
+          <label>
+            Granularidade
+            <select id="granularity">
+              <option value="version">Versão</option>
+              <option value="commit">Commit</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Iniciar análise</button>
+        </div>
+        <fieldset class="metric-picker">
+          <legend>Métricas</legend>
+          <div class="metric-options">
+            <label><input type="checkbox" name="metrics" value="bugs" checked> Bugs</label>
+            <label><input type="checkbox" name="metrics" value="vulnerabilities" checked> Vulnerabilidades</label>
+            <label><input type="checkbox" name="metrics" value="security_hotspots" checked> Hotspots</label>
+            <label><input type="checkbox" name="metrics" value="code_smells" checked> Code smells</label>
+            <label><input type="checkbox" name="metrics" value="complexity" checked> Complexidade</label>
+            <label><input type="checkbox" name="metrics" value="coverage" checked> Cobertura</label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="content-grid pipeline-layout">
+      <article class="panel run-list-panel">
+        <div class="panel-head">
+          <div><h2>Execuções</h2><p>Histórico do pipeline</p></div>
+          <button id="refreshButton" class="ghost-button" type="button">Atualizar</button>
+        </div>
+        <div id="executionList" class="project-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><h2>Status por agente</h2><p id="runSummary">Selecione uma execução</p></div></div>
+        <div id="agentStatusList" class="agent-status-list"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Repositório</h2><p>Configuração e armazenamento persistente</p></div></div>
+        <div id="repositoryInfo" class="detail-grid"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Versões e commits selecionados</h2><p>Fonte: Git tags</p></div></div>
+        <div id="versionSelection" class="table-scroll"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Repositórios temporários</h2><p>Somente arquivos modificados</p></div></div>
+        <div id="temporaryRepositories" class="table-scroll"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Análise de código</h2><p>SonarQube e testes detectados</p></div></div>
+        <div id="codeAnalysisResults" class="table-scroll"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Comparações progressivas</h2><p>Mais antigo → mais recente</p></div></div>
+        <div id="comparisonResults"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Avaliações seniores</h2><p>Risco e padrões de código com evidências</p></div></div>
+        <div id="seniorAssessments" class="senior-grid"></div>
+      </article>
+
+      <article class="panel wide-panel report-panel">
+        <div class="panel-head">
+          <div><h2>Relatório final</h2><p>Síntese persistida em llm_reports</p></div>
+          <button id="copyReport" class="ghost-button" type="button">Copiar</button>
+        </div>
+        <div id="finalReport"></div>
+      </article>
+
+      <article class="panel wide-panel">
+        <div class="panel-head"><div><h2>Logs</h2><p>Eventos auditáveis por agente</p></div></div>
+        <div id="logStream" class="log-stream"></div>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

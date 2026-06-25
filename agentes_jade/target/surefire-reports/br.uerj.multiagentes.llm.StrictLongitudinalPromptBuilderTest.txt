@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.uerj.multiagentes.llm.StrictLongitudinalPromptBuilderTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in br.uerj.multiagentes.llm.StrictLongitudinalPromptBuilderTest
